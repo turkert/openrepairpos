@@ -7,7 +7,7 @@ The single source of truth for what OpenRepairPOS is and does. The website, guid
 - **Website:** https://openrepairpos.com
 - **Source code:** https://github.com/turkert/openrepairpos
 - **License:** MIT (free to use, change and share, including commercially)
-- **Made by:** OpenRepairPOS, an independent open-source project (MIT), maintained by its contributors. The app includes a built-in Parts4Cells reorder integration that cannot be switched off (owner decision 2026-11-03); the maintainers have a working relationship with Parts4Cells, which is disclosed on the website's disclosure page.
+- **Made by:** OpenRepairPOS, an independent open-source project (MIT), maintained by its contributors. The app includes reorder links to the Parts4Cells parts catalog; the maintainers have a working relationship with Parts4Cells, which is disclosed on the website's disclosure page.
 
 ---
 
@@ -183,6 +183,6 @@ Don't claim these as available. Public wording: **"We're working on it."** Never
 - Say **"works with Claude and ChatGPT"** with the plan notes above. Don't claim support for other assistants unless tested.
 - **Competitors:** openrepairpos.com may name competitors anywhere on the site, including the blog (owner decision 2026-11-06). Say nothing promotional about them, compare on criteria where OpenRepairPOS truly wins, take every competitor price or limit from the vendor's own page with the date checked (evidence in `operations/research/`), never state anything false or misleading, and list what OpenRepairPOS doesn't have yet plainly.
 - Don't use competitors' logos, screenshots or wording.
-- **Independent project:** don't present OpenRepairPOS as a Parts4Cells product or say it is sponsored by Parts4Cells. Do keep the disclosure: the app has built-in Parts4Cells reorder links (always on; buying through them is optional, any supplier can be used) and the maintainers have a working relationship with Parts4Cells.
+- **Independent project:** don't present OpenRepairPOS as a Parts4Cells product or say it is sponsored by Parts4Cells. Do keep the disclosure: the app has reorder links to the Parts4Cells catalog (buying through them is optional, any supplier can be used) and the maintainers have a working relationship with Parts4Cells.
 - **Zero data collection:** the app sends no analytics, usage data, owner emails or shop data to the project or anyone else (owner decision 2026-11-03). Never add telemetry without changing this file and the website first. The fixed utm tag on Parts4Cells links is not telemetry: the app sends nothing; it only labels the link the shop chooses to click.
 - Missing features: say **"We're working on it"**, never a date.
