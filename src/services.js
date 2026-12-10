@@ -282,8 +282,10 @@ function stockCount({ counts } = {}, actor) {
   }));
 }
 function addSerials({ item_id, serials }, actor) {
+  if (!Array.isArray(serials)) throw new AppError('serials must be a list');
   return tx(() => {
-    for (const s of serials.filter(Boolean)) run('INSERT INTO serials (item_id, serial) VALUES (?, ?)', item_id, s.trim());
+    if (!get('SELECT 1 FROM items WHERE id = ?', item_id)) throw notFound('Item');
+    for (const s of serials.map((x) => String(x ?? '').trim()).filter(Boolean)) run('INSERT INTO serials (item_id, serial) VALUES (?, ?)', item_id, s);
     return getItem(item_id);
   });
 }
@@ -299,10 +301,11 @@ function listPrices({ q = '' } = {}) {
 }
 function savePrice(data, id = null) {
   const f = ['brand', 'model', 'repair', 'price', 'item_id', 'minutes', 'warranty_days'];
-  const v = (k) => (k === 'item_id' ? (data[k] ? Number(data[k]) : null) : ['price', 'minutes', 'warranty_days'].includes(k) ? Number(data[k]) || 0 : String(data[k] ?? ''));
+  const v = (k) => (k === 'item_id' ? (data[k] ? int(data[k]) : null) : k === 'price' ? money(data[k]) : ['minutes', 'warranty_days'].includes(k) ? Math.max(0, int(data[k])) : String(data[k] ?? ''));
   if (id) {
+    if (!get('SELECT 1 FROM price_list WHERE id = ?', id)) throw notFound('Price');
     const sets = f.filter((k) => k in data);
-    run(`UPDATE price_list SET ${sets.map((k) => `${k} = ?`).join(', ')} WHERE id = ?`, ...sets.map(v), id);
+    if (sets.length) run(`UPDATE price_list SET ${sets.map((k) => `${k} = ?`).join(', ')} WHERE id = ?`, ...sets.map(v), id);
     return get('SELECT * FROM price_list WHERE id = ?', id);
   }
   const r = run(`INSERT INTO price_list (${f.join(',')}) VALUES (${f.map(() => '?').join(',')})`, ...f.map(v));

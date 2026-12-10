@@ -262,4 +262,21 @@ test('setup, tickets, inventory, invoices, MCP', async (t) => {
     }
     await client.close();
   });
+
+  await t.test('price list and serials reject bad input with clear errors', async () => {
+    const p = (await call('POST', '/api/prices', { brand: 'Test', model: 'Phone', repair: 'Screen', price: 10.555, minutes: -5 })).body;
+    assert.equal(p.price, 10.56, 'prices are rounded to cents');
+    assert.equal(p.minutes, 0);
+    const same = await call('PUT', `/api/prices/${p.id}`, {});
+    assert.equal(same.status, 200, JSON.stringify(same.body));
+    assert.equal(same.body.price, 10.56);
+    assert.equal((await call('PUT', '/api/prices/999999', { price: 5 })).status, 404);
+
+    const it = (await call('POST', '/api/items', { name: 'Serial phone', kind: 'product', price: 300 })).body;
+    assert.equal((await call('POST', `/api/items/${it.id}/serials`, { serials: 'SN1' })).status, 400);
+    assert.equal((await call('POST', '/api/items/999999/serials', { serials: ['SN1'] })).status, 404);
+    const ok = await call('POST', `/api/items/${it.id}/serials`, { serials: [123456, ' SN2 ', ''] });
+    assert.equal(ok.status, 200, JSON.stringify(ok.body));
+    assert.deepEqual(ok.body.serials.map((s) => s.serial).sort(), ['123456', 'SN2']);
+  });
 });
